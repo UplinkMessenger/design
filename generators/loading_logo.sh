@@ -3,7 +3,7 @@
 # "update the update screen to use the loading_logo.mp4 and make it larger so it is visible, also on the phone add a
 # loading splash screen using the same logo").
 #
-#   sh tool/loading_logo.sh     tool/art/loading_logo.mp4 into apps/uplink/assets/art/loading-logo.webp and loading-logo-still.webp
+#   sh tool/generators/loading_logo.sh     tool/art/loading_logo.mp4 into apps/uplink/assets/art/loading-logo.webp and loading-logo-still.webp
 #
 # His film is the white logo turning on black, 960 square, 97 frames at 24 a second, coming back to where it began.
 # A film takes a player, a player takes a moment to start, and neither a computer's small splash nor a phone's first
@@ -16,7 +16,7 @@
 #
 # Needs ffmpeg, ImageMagick (magick) and libwebp's img2webp and cwebp. The frames are left in build/loading-logo.
 set -e
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 out=build/loading-logo
 mkdir -p "$out"
 ffmpeg -v error -y -i tool/art/loading_logo.mp4 "$out/frame_%03d.png"

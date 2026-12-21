@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Uplink's app icon from one square picture (tool/art/app-icon.png), as Ghost Keyboard's tool/app_icon.py makes its.
+Uplink's app icon from one square picture (tool/art/app-icon.png), as Ghost Keyboard's tool/generators/app_icon.py makes its.
 
 Matt, 2026-11-27: "update the logo to the uplink logo on the desktop" (~/Desktop/UplinkLogo.png: a white speech
 bubble with UP LINK cut out of it, on black). Until then it was the white ghost that is a speech bubble (Matt,
 2026-11-13: "update the icon to use the one from the desktop", ~/Desktop/ghost_messenger.png), which is why the
 files this writes are still named for a ghost: the app's code names them, and a name is not what anyone sees.
 
-    python3 tool/app_icon.py ~/Desktop/UplinkLogo.png         copies it to tool/art/app-icon.png, then writes every icon
-    python3 tool/app_icon.py                                  writes every icon from tool/art/app-icon.png
-    python3 tool/app_icon.py --check <the built Mac app>      says whether macOS will draw its icon whole (mac_icon)
+    python3 tool/generators/app_icon.py ~/Desktop/UplinkLogo.png         copies it to tool/art/app-icon.png, then writes every icon
+    python3 tool/generators/app_icon.py                                  writes every icon from tool/art/app-icon.png
+    python3 tool/generators/app_icon.py --check <the built Mac app>      says whether macOS will draw its icon whole (mac_icon)
 
 The picture is cleaned first (clean): its black made black and its white white.
 
@@ -29,7 +29,7 @@ import sys
 
 from PIL import Image, ImageChops
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ART = os.path.join(ROOT, 'tool', 'art', 'app-icon.png')
 RES = os.path.join(ROOT, 'apps/uplink/android', 'app', 'src', 'main', 'res')
 SITE = os.path.join(ROOT, 'apps/website/public')
@@ -138,7 +138,7 @@ def mac_icon(picture, size):
     catalog stores it as colour and macOS draws it whole, in any outline. So the black here carries [MAC_TINT] of
     blue, and main() refuses to write a Mac icon that is all grey.
 
-    The test is the app as built, since an .icns beside it is not read: `python3 tool/app_icon.py --check
+    The test is the app as built, since an .icns beside it is not read: `python3 tool/generators/app_icon.py --check
     "build/macos/Build/Products/Release/Uplink.app"` says how its catalog stored the icon, and
     `NSWorkspace.shared.icon(forFile:)` on it is what the Dock draws.
     """

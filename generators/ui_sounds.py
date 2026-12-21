@@ -12,9 +12,9 @@ is kept, trimmed of silence at both ends, as <event>-<n>.mp3 and a mono <event>-
 The model is ElevenLabs' newest sound-effects model the account takes: the first of [MODELS] it accepts.
 The key: $ELEVENLABS_API_KEY, else ~/.elevenlabs-key. Never an argument, never printed.
 
-    python3 tool/ui_sounds.py              every sound not made yet
-    python3 tool/ui_sounds.py --again      all of them again
-    python3 tool/ui_sounds.py mute unmute  only these
+    python3 tool/generators/ui_sounds.py              every sound not made yet
+    python3 tool/generators/ui_sounds.py --again      all of them again
+    python3 tool/generators/ui_sounds.py mute unmute  only these
 """
 import json, os, pathlib, subprocess, sys, tempfile, urllib.error, urllib.request
 

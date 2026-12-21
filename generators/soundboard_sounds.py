@@ -2,7 +2,7 @@
 """The Soundboard plugin's own sounds (lib/voice/soundboard.dart), made here from sums and noise alone, so they are the
 app's to give away with its source: nothing recorded, nothing from a library of sounds.
 
-  python3 tool/soundboard_sounds.py        writes assets/soundboard/<id>.wav (mono, 16-bit, 22050 Hz)
+  python3 tool/generators/soundboard_sounds.py        writes assets/soundboard/<id>.wav (mono, 16-bit, 22050 Hz)
 
 The same every run (the noise is seeded). Change a sound here and run it again; the ids are what is said in a call, so
 keep them.
@@ -231,7 +231,7 @@ def write(path, samples, peak=0.85):
 
 
 if __name__ == "__main__":
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "apps/uplink/assets", "soundboard")
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "apps/uplink/assets", "soundboard")
     os.makedirs(out, exist_ok=True)
     for i, (name, make) in enumerate(SOUNDS):
         # A generator of its own for each sound, seeded by its place in the list: changing one leaves the rest alone.

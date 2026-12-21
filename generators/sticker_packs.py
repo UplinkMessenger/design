@@ -4,11 +4,11 @@ Makes Love, Party, Sweet and Mischief. Uplink uses finished APNGs in assets/stic
 Their file numbers follow this gallery order, kept stable for messages that reference a sticker by name:
     46 44 45 07 08 09 10 11 12 13 14 20 19 24 33 32 31 36 34 35 28 29 30 38
 
-    python3 tool/sticker_packs.py
-    python3 tool/sticker_packs.py mischief="~/Desktop/Mischief sticker sheet.png"     keeps a pack's own sheet, then makes all
-    python3 tool/sticker_packs.py mischief=~/Desktop/AnimatedStickers                 makes that pack's stickers move
+    python3 tool/generators/sticker_packs.py
+    python3 tool/generators/sticker_packs.py mischief="~/Desktop/Mischief sticker sheet.png"     keeps a pack's own sheet, then makes all
+    python3 tool/generators/sticker_packs.py mischief=~/Desktop/AnimatedStickers                 makes that pack's stickers move
 
-The ghost's poses are the characters on the effects' sheets (tool/art/effects/, cut by tool/effect_sprites.py, whose
+The ghost's poses are the characters on the effects' sheets (tool/art/effects/, cut by tool/generators/effect_sprites.py, whose
 cutting this uses at the sheets' full size). A sticker is one pose with a sticker's white edge round it, on a clear
 square. Three packs, sixteen each:
 

@@ -10,7 +10,7 @@ import subprocess
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 source = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'apps/website/public/map/world.pmtiles'
 target = root / 'apps/uplink/assets/art/world-z2.zip'
 buffer = BytesIO()

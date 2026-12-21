@@ -6,11 +6,11 @@ Matt, 2026-11-13: "i'm going to include 6 frame animations for each asset in a s
 assets in a folder", then "Push an update and release after you've sliced all the animated pictures sprites and the
 sticker pack from the desktop".
 
-    python3 tool/effect_anims.py ~/Desktop/Animated
+    python3 tool/generators/effect_anims.py ~/Desktop/Animated
 
 A file there is one of an effect's characters drawn six times, three across and two down, read as a page is, and
 named for the effect and the character's place on the effect's own sheet: `bye_r1c2 · wave right hand.png` is the
-second character of `bye`, the one cut as assets/effects/bye-h2.webp by tool/effect_sprites.py. Each drawing is
+second character of `bye`, the one cut as assets/effects/bye-h2.webp by tool/generators/effect_sprites.py. Each drawing is
 found by its shape (effect_sprites.cut_grid), and the six are laid side by side as they stood in their places, so
 a ghost that leans or lifts between drawings does so on the screen and one that keeps still keeps still.
 
@@ -63,7 +63,7 @@ def strip(path):
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit('Which folder holds the animated drawings? python3 tool/effect_anims.py ~/Desktop/Animated')
+        sys.exit('Which folder holds the animated drawings? python3 tool/generators/effect_anims.py ~/Desktop/Animated')
     source = os.path.expanduser(sys.argv[1])
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(LOOK, exist_ok=True)

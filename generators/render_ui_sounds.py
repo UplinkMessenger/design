@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render experimental sounds under build/ without replacing the Satellite HUD recordings.
 
-Run python3 tool/render_ui_sounds.py from anywhere. Requires ffmpeg with libopus.
+Run python3 tool/generators/render_ui_sounds.py from anywhere. Requires ffmpeg with libopus.
 Pass --reel path.wav for a listening copy, with every cue at its authored level.
 """
 import argparse
@@ -12,7 +12,7 @@ import subprocess
 import sys
 import wave
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / 'build/experimental-sounds'
 ASSETS = OUTPUT / 'sounds'
 RAW = OUTPUT / 'raw'

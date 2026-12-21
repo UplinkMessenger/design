@@ -2,7 +2,7 @@
 # Turns a cosmetic's animation from Lovart into what the app draws (lib/me/cosmetics.dart, GMFB-34): a transparent
 # animated WebP, and a still PNG where none was given.
 #
-#   tool/cosmetic_art.sh <input> <kind> <id> [size]
+#   tool/generators/cosmetic_art.sh <input> <kind> <id> [size]
 #
 #   <input>  an animated WebP/APNG (kept as it is, resized), a folder of PNG frames, or a video on pure green (#00FF00),
 #            whose green is cut out.
@@ -19,7 +19,7 @@ case $kind in
   effects) size=${4:-1080x1920} ;;
   *) size=${4:?give a size for $kind} ;;
 esac
-here=$(cd "$(dirname "$0")/.." && pwd)
+here=$(cd "$(dirname "$0")/../.." && pwd)
 out=$here/apps/uplink/assets/cosmetics/$kind
 mkdir -p "$out"
 work=$(mktemp -d "${TMPDIR:-/tmp}/cosmetic.XXXXXX")
