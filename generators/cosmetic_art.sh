@@ -2,7 +2,7 @@
 # Turns a cosmetic's animation from Lovart into what the app draws (lib/me/cosmetics.dart, GMFB-34): a transparent
 # animated WebP, and a still PNG where none was given.
 #
-#   tool/generators/cosmetic_art.sh <input> <kind> <id> [size]
+#   generators/cosmetic_art.sh <input> <kind> <id> [size]
 #
 #   <input>  an animated WebP/APNG (kept as it is, resized), a folder of PNG frames, or a video on pure green (#00FF00),
 #            whose green is cut out.
@@ -10,7 +10,7 @@
 #   <id>     the piece's id in CosmeticCatalog (ghost-ring, haunted, …)
 #   [size]   WxH; default 512x512 for decorations and borders, 1080x1920 for effects.
 #
-# Writes assets/cosmetics/<kind>/<id>.webp, and <id>.png (its first frame) unless one is there. 24 frames a second.
+# Writes Uplink's assets/cosmetics/<kind>/<id>.webp, and <id>.png (its first frame) unless one is there. 24 frames a second.
 set -e
 in=$1 kind=$2 id=$3
 [ -n "$in" ] && [ -n "$kind" ] && [ -n "$id" ] || { echo "usage: $0 <input> <kind> <id> [WxH]" >&2; exit 2; }
@@ -19,8 +19,10 @@ case $kind in
   effects) size=${4:-1080x1920} ;;
   *) size=${4:?give a size for $kind} ;;
 esac
-here=$(cd "$(dirname "$0")/../.." && pwd)
-out=$here/assets/cosmetics/$kind
+design=$(cd "$(dirname "$0")/.." && pwd)
+uplink=$(cd "${UPLINK:-$design/uplink}" && pwd)
+[ -f "$uplink/pubspec.yaml" ] || { echo "No Uplink in $uplink: run git submodule update --init, or set UPLINK to a checkout of it" >&2; exit 1; }
+out=$uplink/assets/cosmetics/$kind
 mkdir -p "$out"
 work=$(mktemp -d "${TMPDIR:-/tmp}/cosmetic.XXXXXX")
 w=${size%x*} h=${size#*x}

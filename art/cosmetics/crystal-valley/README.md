@@ -10,7 +10,7 @@ runtime. Each item is sold separately for 1,000 Stardust.
 | Nameplate | `np:crystal-valley` | `nameplate.apng` · 736 × 184 | 460 × 115 |
 | Profile frame | `fr:crystal-valley` | `frame.apng` · 736 × 928 | 552 × 696 |
 
-The `flutter` link points at the app's [cosmetic assets](../../../../assets/cosmetics).
+The `flutter` link points at the app's [cosmetic assets](../../../uplink/assets/cosmetics).
 The profile preview reads those animated WebP files and their reduced-motion
 PNG stills. Individual views play the APNG masters. The profile frame stretches
 only its bare rails and the plate extends its dark middle for long names.
@@ -18,7 +18,7 @@ only its bare rails and the plate extends its dark middle for long names.
 ## Preview and export
 
 Generate the APNG masters with the commands below before using the individual previews.
-Run `node tool/cosmetic_motion/serve.mjs` from the repository root and open
+Run `node cosmetics/crystal_valley/serve.mjs` from the repository root and open
 [the local preview](http://127.0.0.1:47831/). Half speed is available through
 the server. The server changes frame timing only in the preview response.
 
@@ -27,9 +27,9 @@ command installs the canvas dependency in the ignored build directory.
 
 ```sh
 npm install --prefix build/cosmetic_motion --ignore-scripts --no-fund --no-audit @napi-rs/canvas@0.1.80
-node tool/cosmetic_motion/crystal-valley.mjs
-node tool/cosmetic_motion/export.mjs
-flutter test --no-pub test/crystal_valley_test.dart
+node cosmetics/crystal_valley/crystal-valley.mjs
+node cosmetics/crystal_valley/export.mjs
+cd uplink && flutter test test/crystal_valley_test.dart
 ```
 
 ## Art sources
@@ -37,5 +37,5 @@ flutter test --no-pub test/crystal_valley_test.dart
 The [approved sheet](design.png) supplies the pink flowers, pendants, crystals
 and trim. The renderer moves the original blossoms and pendants over a
 [clean underlay](underlay.png) that fills exposed gaps. It uses the website's
-[wind and star functions](../../../../website/src/redesigns/public/valley.js).
-The shop banner uses [the Crystal Valley landscape](../../../../website/src/redesigns/public/art/crystal-valley.webp).
+[wind and star functions](../../../uplink/website/src/redesigns/public/valley.js).
+The shop banner uses [the Crystal Valley landscape](../../../uplink/website/src/redesigns/public/art/crystal-valley.webp).

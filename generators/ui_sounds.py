@@ -6,15 +6,15 @@ requests, messages in and out, connecting and disconnecting, mute and unmute, "t
 
 Every prompt starts with the same words ([STYLE]) so the set sounds like one family, and pairs (mute and unmute, join
 and leave, connected and disconnected) are written as mirror images. Each sound is asked for [TAKES] times; every take
-is kept, trimmed of silence at both ends, as <event>-<n>.mp3 and a mono <event>-<n>.ogg (Opus, as assets/sounds/README.md has it), in
+is kept, trimmed of silence at both ends, as <event>-<n>.mp3 and a mono <event>-<n>.ogg (Opus, as Uplink's assets/sounds/README.md has it), in
 ~/Desktop/Ghost Messaging sounds/ (or --out). prompts.json there says which words and model made each file.
 
 The model is ElevenLabs' newest sound-effects model the account takes: the first of [MODELS] it accepts.
 The key: $ELEVENLABS_API_KEY, else ~/.elevenlabs-key. Never an argument, never printed.
 
-    python3 tool/generators/ui_sounds.py              every sound not made yet
-    python3 tool/generators/ui_sounds.py --again      all of them again
-    python3 tool/generators/ui_sounds.py mute unmute  only these
+    python3 generators/ui_sounds.py              every sound not made yet
+    python3 generators/ui_sounds.py --again      all of them again
+    python3 generators/ui_sounds.py mute unmute  only these
 """
 import json, os, pathlib, subprocess, sys, tempfile, urllib.error, urllib.request
 

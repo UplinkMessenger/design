@@ -1,5 +1,5 @@
-// The inline nameplates on offer: candidates, drawn by tool/nameplates/render_test.dart for the picker page
-// (tool/nameplates/site), where Matt ticks the ones to keep. Only those picked go into the app's catalog.
+// The inline nameplates on offer: candidates, drawn by cosmetics/nameplates/render_test.dart for the picker page
+// (cosmetics/nameplates/site), where Matt ticks the ones to keep. Only those picked go into the app's catalog.
 //
 // Tier 1 is simple (a wash, a line: the name as the app draws it), 3 is advanced (a framed plate, a medallion, an
 // effect), 2 is between. This round (2026-12-02) is plates put together from parts, to mix and match.

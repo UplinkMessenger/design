@@ -1,12 +1,12 @@
-// Draws the Orbit set for its page (tool/orbit_set/site): the Orbit avatar frames, the nameplates made to match them
+// Draws the Orbit set for its page (cosmetics/orbit_set/site): the Orbit avatar frames, the nameplates made to match them
 // (orbitPlates, lib/ui/name_tags/name_tag_profile_frames.dart) and both pieces at the five levels they would be sold at:
 //
-//   flutter test tool/orbit_set/render_test.dart
+//   flutter test cosmetics/orbit_set/render_test.dart
 //
 // A frame is drawn round a face as the app draws one with no picture; a plate round a name, on the page's dark ground
 // and on its light one. A frame's whole loop
 // (plateLoop) is drawn in frames 125 ms apart and kept as an animated WebP that repeats without a jump, every frame a
-// key frame (tool/nameplates/render_test.dart says why). Written to build/orbit_set/img/<id>.<dark|light>.<hash>.webp (1.5x), with
+// key frame (cosmetics/nameplates/render_test.dart says why). Written to build/orbit_set/img/<id>.<dark|light>.<hash>.webp (1.5x), with
 // build/orbit_set/frames.json listing them. AVATAR_FRAMES=id,id draws only those.
 // ignore_for_file: avoid_print, invalid_use_of_visible_for_testing_member
 import 'dart:convert';

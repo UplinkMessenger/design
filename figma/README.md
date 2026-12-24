@@ -21,22 +21,22 @@ these scripts tidy that, match each colour to its token and send it to the file,
    test's own picture of each under `ref/`, and `tokens.json`. `FIGMA_SIZES=all` draws each phone screen twice
    more, opened out and in a computer's window (with the desktop platform's tokens), and puts it back.
 
-2. **Pack them.** `node tool/figma/pack.mjs build/figma/phone` (and `unfolded`, `desktop`) writes
-   `bundles/*.svg`, a dozen screens of one page each, and `bundles.json`. `node tool/figma/push.mjs code | vars
+2. **Pack them.** `node figma/pack.mjs build/figma/phone` (and `unfolded`, `desktop`) writes
+   `bundles/*.svg`, a dozen screens of one page each, and `bundles.json`. `node figma/push.mjs code | vars
    <dir> | icons <dir>` writes the builder, the variables and the icon components the same way.
 
 3. **Send them.** Each SVG is uploaded with the Figma MCP's `upload_assets` (to the `_import` page; the builder to
-   `_tools`): `node tool/figma/push.mjs upload <file> <url> ...` posts them and prints the node each became.
+   `_tools`): `node figma/push.mjs upload <file> <url> ...` posts them and prints the node each became.
 
 4. **Build them.** A `use_figma` call runs the builder stored on `_tools` with `{op: 'vars' | 'icons' | 'build'}`
    and the imported nodes' ids. A screen built again goes into the frame it had, so links to frames stay good.
 
    Other ops: `foundations` (the Foundations page, from the variables), `kit` (the Components page, from
-   `KIT=1 node tool/figma/pack.mjs build/figma/phone`, which writes `bundles/kit-*.svg`: each recurring widget of
+   `KIT=1 node figma/pack.mjs build/figma/phone`, which writes `bundles/kit-*.svg`: each recurring widget of
    the app a component set, its variants the different looks it takes across the screens), `index` (the Cover: every
    frame by page and size, each name a link to it) and `clear` (empties `_import`).
 
-5. **Check them.** `python3 tool/figma/compare.py <ref.png> <figma.png> <out.png>` puts the test's picture, the
+5. **Check them.** `python3 figma/compare.py <ref.png> <figma.png> <out.png>` puts the test's picture, the
    frame's and their difference side by side.
 
 ## What differs from the app, and why
@@ -54,7 +54,7 @@ these scripts tidy that, match each colour to its token and send it to the file,
 ## Limits found the hard way
 
 - The import page cannot be read once it holds more than about 30 MB of uploads: send one size at a time
-  (`tool/figma/round.sh`), build it, then the next. A page that will not open is removed and made again.
+  (`figma/round.sh`), build it, then the next. A page that will not open is removed and made again.
 - A build of more than three or four bundles in one call can time out in the reply though it finishes; an upload
   still on `_import` afterwards is one that did not.
 - The first-run flow's pictures are `flow-NN-…` (test/screens_test.dart, `_onboardingFlow`), on the page

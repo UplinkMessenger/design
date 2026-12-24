@@ -6,11 +6,11 @@ Matt, 2026-11-13: "i'm going to include 6 frame animations for each asset in a s
 assets in a folder", then "Push an update and release after you've sliced all the animated pictures sprites and the
 sticker pack from the desktop".
 
-    python3 tool/generators/effect_anims.py ~/Desktop/Animated
+    python3 generators/effect_anims.py ~/Desktop/Animated
 
 A file there is one of an effect's characters drawn six times, three across and two down, read as a page is, and
 named for the effect and the character's place on the effect's own sheet: `bye_r1c2 · wave right hand.png` is the
-second character of `bye`, the one cut as `bye-h2` by tool/generators/effect_sprites.py. Each drawing is
+second character of `bye`, the one cut as `bye-h2` by generators/effect_sprites.py. Each drawing is
 found by its shape (effect_sprites.cut_grid), and the six are laid side by side as they stood in their places, so
 a ghost that leans or lifts between drawings does so on the screen and one that keeps still keeps still.
 
@@ -27,12 +27,11 @@ import sys
 
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import effect_sprites  # noqa: E402
+import effect_sprites
+from places import BUILD, DESIGN, UPLINK
 
-ROOT = effect_sprites.ROOT
-OUT = os.path.join(ROOT, 'assets', 'effects')
-LOOK = os.path.join(ROOT, 'build', 'effect-anims')
+OUT = os.path.join(UPLINK, 'assets', 'effects')
+LOOK = os.path.join(BUILD, 'effect-anims')
 COLS, ROWS = 3, 2
 FRAME = 300         # pixels: a frame's longer side as kept, the same as a still character's
 LANCZOS = Image.Resampling.LANCZOS
@@ -64,7 +63,7 @@ def strip(path):
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit('Which folder holds the animated drawings? python3 tool/generators/effect_anims.py ~/Desktop/Animated')
+        sys.exit('Which folder holds the animated drawings? python3 generators/effect_anims.py ~/Desktop/Animated')
     source = os.path.expanduser(sys.argv[1])
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(LOOK, exist_ok=True)
@@ -91,7 +90,7 @@ def main():
         page.paste(row, (0, 0), row)
         page.save(os.path.join(LOOK, '%s-a%d.png' % (effect, number)))
         made += 1
-    print('%d characters animated, %.1f MB, in %s; to look over: %s' % (made, total / 1e6, os.path.relpath(OUT, ROOT), os.path.relpath(LOOK, ROOT)))
+    print('%d characters animated, %.1f MB, in %s; to look over: %s' % (made, total / 1e6, os.path.relpath(OUT, DESIGN), os.path.relpath(LOOK, DESIGN)))
     if failed:
         print('six drawings were not found in: ' + '; '.join(failed))
 

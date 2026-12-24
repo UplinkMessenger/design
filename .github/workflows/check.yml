@@ -1,0 +1,30 @@
+# Every script is still valid, and every generator that gives the same bytes on any machine still finds its art and Uplink.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: true
+          persist-credentials: false
+      - run: python3 -m compileall -q generators cosmetics figma
+      - run: for f in $(git ls-files '*.mjs' '*.cjs'); do node --check "$f"; done
+      - run: for f in $(git ls-files '*.sh'); do sh -n "$f"; done
+      - name: The name tags and the Soundboard's sounds come out as Uplink has them
+        run: |
+          python3 cosmetics/name_tags/generate.py
+          python3 generators/soundboard_sounds.py
+          git -C uplink diff -I'^// Made by' --exit-code
+      - name: The links here lead somewhere
+        run: python3 tool/links.py

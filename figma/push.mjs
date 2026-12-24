@@ -1,9 +1,9 @@
-// What goes to the Figma file besides the screens, and the uploads themselves (see tool/figma/README.md).
+// What goes to the Figma file besides the screens, and the uploads themselves (see figma/README.md).
 //
-//   node tool/figma/push.mjs code                      build/figma/code.svg: rebuild.js, stored in the file
-//   node tool/figma/push.mjs vars  build/figma/phone   build/figma/vars.svg: the token variables
-//   node tool/figma/push.mjs icons build/figma/phone   build/figma/icons.svg: every icon the screens use
-//   node tool/figma/push.mjs upload <file> <url> [<file> <url> ...]
+//   node figma/push.mjs code                      build/figma/code.svg: rebuild.js, stored in the file
+//   node figma/push.mjs vars  build/figma/phone   build/figma/vars.svg: the token variables
+//   node figma/push.mjs icons build/figma/phone   build/figma/icons.svg: every icon the screens use
+//   node figma/push.mjs upload <file> <url> [<file> <url> ...]
 //                                                      posts each file to its upload URL (from upload_assets),
 //                                                      prints {file: placed node id}
 import fs from 'node:fs';

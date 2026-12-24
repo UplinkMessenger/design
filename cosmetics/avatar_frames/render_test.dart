@@ -1,12 +1,12 @@
 // Draws each candidate avatar frame (avatarFrames, lib/ui/name_tags/name_tag_avatar_frames.dart) for the picker page
-// (tool/avatar_frames/site):
+// (cosmetics/avatar_frames/site):
 //
-//   flutter test tool/avatar_frames/render_test.dart
+//   flutter test cosmetics/avatar_frames/render_test.dart
 //
 // Each picture is the app's own drawing: a face as the app draws one with no picture (ProfileFace), the frame's back
 // behind it and its front over it, on the page's dark ground and on its light one. A frame's whole loop
 // (plateLoop) is drawn in frames 125 ms apart and kept as an animated WebP that repeats without a jump, every frame a
-// key frame (tool/nameplates/render_test.dart says why). Written to build/avatar_frames/img/<id>.<dark|light>.<hash>.webp (1.5x), with
+// key frame (cosmetics/nameplates/render_test.dart says why). Written to build/avatar_frames/img/<id>.<dark|light>.<hash>.webp (1.5x), with
 // build/avatar_frames/frames.json listing them. AVATAR_FRAMES=id,id draws only those.
 // ignore_for_file: avoid_print, invalid_use_of_visible_for_testing_member
 import 'dart:convert';

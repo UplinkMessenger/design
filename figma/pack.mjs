@@ -1,9 +1,9 @@
 // Turns the screens' dumps (test/support/figma_dump.dart) into what Figma is sent: for each screen an SVG that
-// carries its tidied layout as text and its pictures as images, which tool/figma/rebuild.js, run in the Figma file,
+// carries its tidied layout as text and its pictures as images, which figma/rebuild.js, run in the Figma file,
 // builds into frames bound to the token variables.
 //
-//   node tool/figma/pack.mjs build/figma/phone            # every dump there
-//   node tool/figma/pack.mjs build/figma/phone blocked     # names that start with "blocked"
+//   node figma/pack.mjs build/figma/phone            # every dump there
+//   node figma/pack.mjs build/figma/phone blocked     # names that start with "blocked"
 //
 // Writes build/figma/<size>/svg/<name>-<theme>.svg and build/figma/<size>/manifest.json (what each is, where it goes).
 import fs from 'node:fs';
@@ -466,7 +466,7 @@ if (process.env.KIT) {
   console.log(`kit: ${kits.length} components, ${kits.reduce((n, k) => n + k.payload.variants.length, 0)} variants, ${files.length} bundles`);
 }
 
-// The icons every screen uses, made once as components (tool/figma/rebuild.js, icons()).
+// The icons every screen uses, made once as components (figma/rebuild.js, icons()).
 const iconsPath = path.join(dir, 'icons.json');
 const allIcons = fs.existsSync(iconsPath) ? JSON.parse(fs.readFileSync(iconsPath, 'utf8')) : {};
 for (const [k, v] of icons) allIcons[k] = v;

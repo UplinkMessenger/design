@@ -1,4 +1,4 @@
-// Names shared by tool/figma/pack.mjs and push.mjs.
+// Names shared by figma/pack.mjs and push.mjs.
 
 /** The variable's name in Figma: App/ink, Glacier/gray/3, Activity/sync. */
 export function varName(token) {

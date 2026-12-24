@@ -1,6 +1,6 @@
 """Bundle the 16 zoom-2 Protomaps tiles for browser and offline maps.
 
-Run after tool/map-tiles.mjs, or pass a local world.pmtiles as the first argument.
+Run after Uplink's tool/map-tiles.mjs, or pass a local world.pmtiles as the first argument.
 Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 """
 import gzip
@@ -10,7 +10,9 @@ import subprocess
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-root = Path(__file__).resolve().parents[2]
+from places import UPLINK
+
+root = Path(UPLINK)
 source = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'website/public/map/world.pmtiles'
 target = root / 'assets/art/world-z2.zip'
 buffer = BytesIO()

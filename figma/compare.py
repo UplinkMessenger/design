@@ -1,5 +1,5 @@
 # Side by side: the app's picture of a screen (build/figma/<size>/ref/, taken with its dump) and the Figma frame's,
-# with how far apart they are. python3 tool/figma/compare.py <ref.png> <figma.png> <out.png>
+# with how far apart they are. python3 figma/compare.py <ref.png> <figma.png> <out.png>
 import sys
 from PIL import Image, ImageChops, ImageStat
 

@@ -73,7 +73,7 @@ html[data-view=profile] .frame { width:100%; left:0; top:0 }
 html[data-view=profile] .avatar { width:19.7%; left:6.7%; top:17.6% }
 html[data-view=profile] .nameplate { width:44%; left:26.5%; top:18.3% }
 html[data-view=profile] .sample { display:block; left:5.25%; top:3.47%; width:82.1%; height:93.25%; background:#19191b; border-radius:6cqw; overflow:hidden; font-size:3.6cqw }
-.sky { height:41%; background:linear-gradient(transparent 20%,#19191b),url(../../../../assets/art/profile-panorama.webp) center/cover }
+.sky { height:41%; background:linear-gradient(transparent 20%,#19191b),url(../../../uplink/assets/art/profile-panorama.webp) center/cover }
 .initial { display:grid; place-items:center; position:absolute; left:4.9%; top:17.6%; background:#282832; width:16.87%; aspect-ratio:1; border-radius:50%; font-size:5.5cqw; font-weight:760 }
 .handle { position:absolute; left:28%; top:26.8%; max-width:65%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; font-size:3cqw; color:#dddde3 }
 .activity,.about,.message { padding:3.3cqw; margin:0 6.5cqw 2.5cqw; background:#20232a; border-radius:3.8cqw }

@@ -1,4 +1,4 @@
-// Run inside the Figma file (use_figma), stored there by tool/figma/push.mjs and called with
+// Run inside the Figma file (use_figma), stored there by figma/push.mjs and called with
 //   new AsyncFunction('figma', 'args', source)(figma, args)
 // args.op is one of:
 //   vars   {id}            the token variables, from an uploaded payload (kind "vars")
@@ -810,7 +810,7 @@ async function opKit(ids) {
       if (!comps.length) continue;
       const set = figma.combineAsVariants(comps, page);
       set.name = p.name;
-      set.description = 'The app\'s ' + p.name + ' widget, as the screens draw it: each variant a look it takes somewhere (tool/figma/README.md). Bound to the token variables, so it follows Light and Dark.';
+      set.description = 'The app\'s ' + p.name + ' widget, as the screens draw it: each variant a look it takes somewhere (figma/README.md). Bound to the token variables, so it follows Light and Dark.';
       // Variants side by side, wrapping into rows.
       let x = 40, y = 40, rowH = 0;
       const maxW = Math.max(1200, Math.max.apply(null, comps.map((c) => c.width)) + 80);
@@ -892,7 +892,7 @@ async function opIndex(pages) {
     return t;
   };
   text(board, 'Uplink \u2014 App Screens & Kit', 72, 'Bold');
-  const about = text(board, 'Every screen the app\'s tests draw, rebuilt from what the app paints (tool/figma/README.md): phone, unfolded (750 \u00d7 832) and desktop (1280 \u00d7 800), light and dark, bound to the token variables on Foundations, with the icons on Icons. Each name below opens its frame.', 22, 'Regular');
+  const about = text(board, 'Every screen the app\'s tests draw, rebuilt from what the app paints (figma/README.md): phone, unfolded (750 \u00d7 832) and desktop (1280 \u00d7 800), light and dark, bound to the token variables on Foundations, with the icons on Icons. Each name below opens its frame.', 22, 'Regular');
   about.resize(1600, about.height);
   about.textAutoResize = 'HEIGHT';
   let count = 0;

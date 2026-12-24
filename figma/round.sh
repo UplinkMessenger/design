@@ -1,8 +1,8 @@
 #!/bin/sh
 # One round: post a size's bundles to the import page and print the placed ids by page.
-#   tool/figma/round.sh <pageId> <bundles.json> <uuid> ...
+#   figma/round.sh <pageId> <bundles.json> <uuid> ...
 page=$1; list=$2; shift 2
-node tool/figma/send.mjs "$page" "$list" -- "$@" > /dev/null
+node figma/send.mjs "$page" "$list" -- "$@" > /dev/null
 python3 - "$list" <<'PY'
 import json,collections,sys
 r=json.load(open('build/figma/last-upload.json')); pages=collections.OrderedDict()

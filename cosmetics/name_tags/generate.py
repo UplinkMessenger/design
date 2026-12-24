@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Writes lib/ui/name_tags/name_tag_emblems.g.dart from the emblems in tool/name_tags/emblems.py (the name tags' art: small flat
+"""Writes Uplink's lib/ui/name_tags/name_tag_emblems.g.dart from the emblems in cosmetics/name_tags/emblems.py (the name tags' art: small flat
 illustrations on a 64 grid, drawn as SVG). Each <path> becomes one layer: its path, its fill (a colour or a two-stop
 linear gradient over the path's bounds), its stroke, its opacity and its transform as a matrix.
 
-    python3 tool/name_tags/generate.py           write the Dart
-    python3 tool/name_tags/generate.py --html F  also write an HTML sheet of every emblem, to look at them
+    python3 cosmetics/name_tags/generate.py           write the Dart
+    python3 cosmetics/name_tags/generate.py --html F  also write an HTML sheet of every emblem, to look at them
 """
 import math, os, re, sys
 
@@ -12,8 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import emblems  # noqa: E402
 
-ROOT = os.path.join(HERE, '..', '..')
-OUT = os.path.join(ROOT, 'lib', 'ui', 'name_tags', 'name_tag_emblems.g.dart')
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'generators'))
+from places import UPLINK  # noqa: E402
+
+OUT = os.path.join(UPLINK, 'lib', 'ui', 'name_tags', 'name_tag_emblems.g.dart')
 
 
 def colour(hex_):
@@ -86,7 +88,7 @@ def layers(body):
 
 
 def main():
-    lines = ['// Made by tool/name_tags/generate.py from tool/name_tags/emblems.py: do not edit by hand.', '// ignore_for_file: prefer_single_quotes', '',
+    lines = ['// Made by cosmetics/name_tags/generate.py in UplinkMessenger/design from emblems.py beside it: do not edit by hand.', '// ignore_for_file: prefer_single_quotes', '',
              "part of 'name_tags.dart';", '', '/// Each name tag\'s emblem, by id: its layers on a 64 grid, the first drawn first.', 'const nameTagEmblems = <String, List<TagLayer>>{']
     for k, body in emblems.E.items():
         lines.append(f"  '{k}': [")

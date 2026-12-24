@@ -1,0 +1,5 @@
+/build/
+__pycache__/
+.DS_Store
+# Crystal Valley's masters, made by cosmetics/crystal_valley/export.mjs.
+/art/cosmetics/*/*.apng

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Uplink's app icon from one square picture (tool/art/app-icon.png), as Ghost Keyboard's tool/generators/app_icon.py makes its.
+Uplink's app icon from one square picture (art/app-icon.png), as Ghost Keyboard's tool/app_icon.py makes its.
 
 Matt, 2026-11-27: "update the logo to the uplink logo on the desktop" (~/Desktop/UplinkLogo.png: a white speech
 bubble with UP LINK cut out of it, on black). Until then it was the white ghost that is a speech bubble (Matt,
 2026-11-13: "update the icon to use the one from the desktop", ~/Desktop/ghost_messenger.png), which is why the
 files this writes are still named for a ghost: the app's code names them, and a name is not what anyone sees.
 
-    python3 tool/generators/app_icon.py ~/Desktop/UplinkLogo.png         copies it to tool/art/app-icon.png, then writes every icon
-    python3 tool/generators/app_icon.py                                  writes every icon from tool/art/app-icon.png
-    python3 tool/generators/app_icon.py --check <the built Mac app>      says whether macOS will draw its icon whole (mac_icon)
+    python3 generators/app_icon.py ~/Desktop/UplinkLogo.png         copies it to art/app-icon.png, then writes every icon
+    python3 generators/app_icon.py                                  writes every icon from art/app-icon.png
+    python3 generators/app_icon.py --check <the built Mac app>      says whether macOS will draw its icon whole (mac_icon)
 
 The picture is cleaned first (clean): its black made black and its white white.
 
@@ -29,12 +29,13 @@ import sys
 
 from PIL import Image, ImageChops
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ART = os.path.join(ROOT, 'tool', 'art', 'app-icon.png')
-RES = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res')
-SITE = os.path.join(ROOT, 'website/public')
-MAC = os.path.join(ROOT, 'macos', 'Runner', 'Assets.xcassets', 'AppIcon.appiconset')
-WEB = os.path.join(ROOT, 'web')
+from places import ART as PICTURES, UPLINK
+
+ART = os.path.join(PICTURES, 'app-icon.png')
+RES = os.path.join(UPLINK, 'android', 'app', 'src', 'main', 'res')
+SITE = os.path.join(UPLINK, 'website/public')
+MAC = os.path.join(UPLINK, 'macos', 'Runner', 'Assets.xcassets', 'AppIcon.appiconset')
+WEB = os.path.join(UPLINK, 'web')
 # The mark's farthest point (the bubble's lower left corner) is 48.1% of the picture from its centre: 52dp of the
 # 108. At 0.63 it is 32.7dp, inside the safe circle's 33. main() measures the picture it is given and refuses one
 # this would cut.
@@ -138,7 +139,7 @@ def mac_icon(picture, size):
     catalog stores it as colour and macOS draws it whole, in any outline. So the black here carries [MAC_TINT] of
     blue, and main() refuses to write a Mac icon that is all grey.
 
-    The test is the app as built, since an .icns beside it is not read: `python3 tool/generators/app_icon.py --check
+    The test is the app as built, since an .icns beside it is not read: `python3 generators/app_icon.py --check
     "build/macos/Build/Products/Release/Uplink.app"` says how its catalog stored the icon, and
     `NSWorkspace.shared.icon(forFile:)` on it is what the Dock draws.
     """
@@ -232,7 +233,7 @@ WINDOWS_SIZES = [16, 24, 32, 48, 64, 128, 256]
 def windows_icon(picture):
     """The Windows app's icon (windows/runner/resources/app_icon.ico): the full square, each size made from the
     whole picture and kept as a PNG inside the file."""
-    picture.save(os.path.join(ROOT, 'windows', 'runner', 'resources', 'app_icon.ico'), format='ICO',
+    picture.save(os.path.join(UPLINK, 'windows', 'runner', 'resources', 'app_icon.ico'), format='ICO',
                  sizes=[(n, n) for n in WINDOWS_SIZES])
 
 
@@ -240,7 +241,7 @@ def ios_icons(picture):
     """The iPhone app's icon (ios/Runner): the full square, with no alpha, at each size its catalog names. iOS rounds
     the corners itself."""
     import json
-    folder = os.path.join(ROOT, 'ios', 'Runner', 'Assets.xcassets', 'AppIcon.appiconset')
+    folder = os.path.join(UPLINK, 'ios', 'Runner', 'Assets.xcassets', 'AppIcon.appiconset')
     for entry in json.load(open(os.path.join(folder, 'Contents.json')))['images']:
         side = round(float(entry['size'].split('x')[0]) * int(entry['scale'][0]))
         picture.resize((side, side), LANCZOS).save(os.path.join(folder, entry['filename']), optimize=True)
@@ -293,8 +294,8 @@ def main():
     # The app in a browser: its tab's icon and its manifest's.
     web_icons(picture)
     # In the app: the mark on the setup screen.
-    os.makedirs(os.path.join(ROOT, 'assets', 'art'), exist_ok=True)
-    silhouette(picture, 256).save(os.path.join(ROOT, 'assets', 'art', 'ghost-mark.png'), optimize=True)
+    os.makedirs(os.path.join(UPLINK, 'assets', 'art'), exist_ok=True)
+    silhouette(picture, 256).save(os.path.join(UPLINK, 'assets', 'art', 'ghost-mark.png'), optimize=True)
     # The Mac app's icon (macos/, the desktop companion), in the outline macOS draws whole (mac_icon).
     for size in (16, 32, 64, 128, 256, 512, 1024):
         icon = mac_icon(picture, size)
@@ -304,7 +305,7 @@ def main():
         # Linux's menus and docks draw an icon as it is, so its is the Mac's, outline and shadow and all
         # (the package puts it in hicolor/512x512: .github/workflows/messaging-linux.yml).
         if size == 512:
-            icon.save(os.path.join(ROOT, 'linux', 'packaging', 'ghost-messaging.png'), optimize=True)
+            icon.save(os.path.join(UPLINK, 'linux', 'packaging', 'ghost-messaging.png'), optimize=True)
     windows_icon(picture)
     ios_icons(picture)
     extension_icons(picture)

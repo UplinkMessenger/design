@@ -1,6 +1,6 @@
-// Draws each candidate nameplate (tool/nameplates/candidates.dart) for the picker page (tool/nameplates/site):
+// Draws each candidate nameplate (cosmetics/nameplates/candidates.dart) for the picker page (cosmetics/nameplates/site):
 //
-//   flutter test tool/nameplates/render_test.dart
+//   flutter test cosmetics/nameplates/render_test.dart
 //
 // Each picture is the app's own drawing, dark over light: a chat's first line as lib/ui/flat_line.dart lays it out
 // (a face, the name on its plate, the time, the words under it), then a short name and a long one. Written to

@@ -1,5 +1,5 @@
 // Posts files to upload URLs given by their ids alone (the part of each upload_assets URL that differs), in order:
-//   node tool/figma/send.mjs <pageId> <file|bundles.json> ... -- <uuid> ...
+//   node figma/send.mjs <pageId> <file|bundles.json> ... -- <uuid> ...
 // prints {name: placed node id}.
 import fs from 'node:fs';
 import path from 'node:path';

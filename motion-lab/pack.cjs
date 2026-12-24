@@ -11,19 +11,19 @@ const asset = (name) =>
 const styles = read('index.html')
   .replace(/<link rel="stylesheet" href="([^"]+)"\s*\/?>/g, (_, name) => '<style>' + read(name) + '</style>')
   .replace(/<script defer src="[^"]+"><\/script>/g, '')
-  .replaceAll('../../website/public/icon.png', asset('../../website/public/icon.png'))
-  .replaceAll('../../website/public/art/uplink-logo.webp', asset('../../website/public/art/uplink-logo.webp'))
-  .replace(/\.\.\/\.\.\/assets\/fonts\/[a-zA-Z-]+\.ttf/g, asset);
+  .replaceAll('../uplink/website/public/icon.png', asset('../uplink/website/public/icon.png'))
+  .replaceAll('../uplink/website/public/art/uplink-logo.webp', asset('../uplink/website/public/art/uplink-logo.webp'))
+  .replace(/\.\.\/uplink\/assets\/fonts\/[a-zA-Z-]+\.ttf/g, asset);
 const js = read('lab.js').replace(
   /const images = .*;/,
   () =>
-    'const images = ' + JSON.stringify(['hero', 'desktop', 'calls'].map((n) => asset('../../website/public/art/space/' + n + '.webp'))) + ';',
+    'const images = ' + JSON.stringify(['hero', 'desktop', 'calls'].map((n) => asset('../uplink/website/public/art/space/' + n + '.webp'))) + ';',
 );
 const licenses = [
-  '../../LICENSE',
-  '../../assets/fonts/OFL.txt',
-  '../../packages/uplink_icons/PHOSPHOR_LICENSE',
-  '../../packages/glacier/LICENSE',
+  '../LICENSE',
+  '../uplink/assets/fonts/OFL.txt',
+  '../uplink/packages/uplink_icons/PHOSPHOR_LICENSE',
+  '../uplink/packages/glacier/LICENSE',
 ]
   .map(read)
   .join('\n');
@@ -31,7 +31,7 @@ const out = styles.replace(
   '</body>',
   () => '<script>' + read('icons.js') + '</script>\n<script>' + js + '</script>\n<!--\n' + licenses + '\n-->\n</body>',
 );
-const destination = path.resolve(dir, '../../build/uplink-motion-lab.html');
+const destination = path.resolve(dir, '../build/uplink-motion-lab.html');
 fs.mkdirSync(path.dirname(destination), { recursive: true });
 fs.writeFileSync(destination, out);
 console.log(destination, Buffer.byteLength(out), 'bytes');

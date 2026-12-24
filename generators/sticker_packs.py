@@ -4,11 +4,11 @@ Makes Love, Party, Sweet and Mischief. Uplink uses finished APNGs in assets/stic
 Their file numbers follow this gallery order, kept stable for messages that reference a sticker by name:
     46 44 45 07 08 09 10 11 12 13 14 20 19 24 33 32 31 36 34 35 28 29 30 38
 
-    python3 tool/generators/sticker_packs.py
-    python3 tool/generators/sticker_packs.py mischief="~/Desktop/Mischief sticker sheet.png"     keeps a pack's own sheet, then makes all
-    python3 tool/generators/sticker_packs.py mischief=~/Desktop/AnimatedStickers                 makes that pack's stickers move
+    python3 generators/sticker_packs.py
+    python3 generators/sticker_packs.py mischief="~/Desktop/Mischief sticker sheet.png"     keeps a pack's own sheet, then makes all
+    python3 generators/sticker_packs.py mischief=~/Desktop/AnimatedStickers                 makes that pack's stickers move
 
-The ghost's poses are the characters on the effects' sheets (tool/art/effects/, cut by tool/generators/effect_sprites.py, whose
+The ghost's poses are the characters on the effects' sheets (art/effects/, cut by generators/effect_sprites.py, whose
 cutting this uses at the sheets' full size). A sticker is one pose with a sticker's white edge round it, on a clear
 square. Three packs, sixteen each:
 
@@ -20,7 +20,7 @@ square. Three packs, sixteen each:
 
 A fourth pack is drawn for itself and not made from the effects (Matt, 2026-11-13: "sliced ... the sticker pack
 from the desktop"): **mischief**, the dark-cute one, our ghost with little horns and a heart-tipped tail in black,
-purple and hot pink. Its sheet is sixteen stickers, four across and four down, kept in tool/art/stickers/mischief.webp
+purple and hot pink. Its sheet is sixteen stickers, four across and four down, kept in art/stickers/mischief.webp
 (nothing drawn is lost, the background remover's halo cleared) and cut by shape (effect_sprites.cut_grid).
 
 Mischief moves (Matt, 2026-11-14: "Update the sticker pack to use the animated sprites from the desktop"): given a
@@ -45,12 +45,11 @@ import zlib
 import numpy as np
 from PIL import Image, ImageFilter
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import effect_sprites  # noqa: E402
+import effect_sprites
+from places import ART, BUILD, DESIGN, UPLINK
 
-ROOT = effect_sprites.ROOT
-OUT = os.path.join(ROOT, 'assets', 'stickers')
-LOOK = os.path.join(ROOT, 'build', 'stickers')
+OUT = os.path.join(UPLINK, 'assets', 'stickers')
+LOOK = os.path.join(BUILD, 'stickers')
 SIZE = 400          # pixels: a sticker's square as kept
 OVER = 2            # drawn this many times larger, then brought down: smooth edges
 EDGE = 11           # pixels at SIZE: the white edge round a sticker
@@ -72,11 +71,11 @@ PACKS = {
     ],
 }
 
-# Packs drawn for themselves: the sheet in tool/art/stickers/<pack>.webp, and how many across and down it holds.
+# Packs drawn for themselves: the sheet in art/stickers/<pack>.webp, and how many across and down it holds.
 SHEET_PACKS = {
     'mischief': (4, 4),
 }
-SHEETS = os.path.join(ROOT, 'tool', 'art', 'stickers')
+SHEETS = os.path.join(ART, 'stickers')
 
 # The sweet pack's colours: what the ghost's white becomes, and what its grey line becomes.
 PASTELS = [
@@ -322,7 +321,7 @@ def moving(pack, folder):
 
 
 def keep_sheet(pack, source):
-    """Keeps a pack's own sheet in tool/art/stickers/: every pixel as drawn, less the halo."""
+    """Keeps a pack's own sheet in art/stickers/: every pixel as drawn, less the halo."""
     os.makedirs(SHEETS, exist_ok=True)
     px = np.array(Image.open(os.path.expanduser(source)).convert('RGBA'))
     px[px[..., 3] < effect_sprites.CLEAR] = 0
@@ -370,7 +369,7 @@ def main():
             continue
         sheet = os.path.join(SHEETS, pack + '.webp')
         if not os.path.exists(sheet):
-            print('%-9s no sheet in tool/art/stickers/: left as it is' % pack)
+            print('%-9s no sheet in art/stickers/: left as it is' % pack)
             continue
         found = effect_sprites.cut_grid(sheet, cols, rows)
         missing = [i + 1 for i, f in enumerate(found) if f is None]
@@ -382,7 +381,7 @@ def main():
         return
     for pack, names in PACKS.items():
         total += write(pack, [sticker(name, i, sweet=pack == 'sweet') for i, name in enumerate(names)])
-    print('in all %.1f MB, in %s; to look over: %s' % (total / 1e6, os.path.relpath(OUT, ROOT), os.path.relpath(LOOK, ROOT)))
+    print('in all %.1f MB, in %s; to look over: %s' % (total / 1e6, os.path.relpath(OUT, DESIGN), os.path.relpath(LOOK, DESIGN)))
 
 
 if __name__ == '__main__':
