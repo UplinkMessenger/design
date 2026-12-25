@@ -29,7 +29,7 @@ command installs the canvas dependency in the ignored build directory.
 npm install --prefix build/cosmetic_motion --ignore-scripts --no-fund --no-audit @napi-rs/canvas@0.1.80
 node cosmetics/crystal_valley/crystal-valley.mjs
 node cosmetics/crystal_valley/export.mjs
-cd uplink && flutter test test/crystal_valley_test.dart
+cd uplink && flutter test test/ui/look/crystal_valley_test.dart
 ```
 
 ## Art sources

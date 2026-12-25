@@ -2,7 +2,7 @@
 //
 //   flutter test cosmetics/nameplates/render_test.dart
 //
-// Each picture is the app's own drawing, dark over light: a chat's first line as lib/ui/flat_line.dart lays it out
+// Each picture is the app's own drawing, dark over light: a chat's first line as lib/ui/chat/flat_line.dart lays it out
 // (a face, the name on its plate, the time, the words under it), then a short name and a long one. Written to
 // build/nameplates/img/<id>.<hash>.png (2x), with build/nameplates/plates.json listing them: each plate's name, its
 // tier, how much wider and taller the name's row is than with a plain name, and its picture.
@@ -22,7 +22,7 @@ import 'package:ghost_messaging/kit/settings_type.dart';
 import 'package:ghost_messaging/appearance/looks.dart';
 import 'package:ghost_messaging/main.dart' show InkOverrides, ghostTypography;
 import 'package:ghost_messaging/ui/name_tags/name_tags.dart';
-import 'package:ghost_messaging/ui/text_scale.dart';
+import 'package:ghost_messaging/ui/common/text_scale.dart';
 import 'package:glacier/glacier.dart';
 
 import 'candidates.dart';

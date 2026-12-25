@@ -11,8 +11,8 @@ In Uplink, go to **Settings → Appearance → Interface motion**. Subtle is the
 | Study | Try it | Implementation |
 | --- | --- | --- |
 | Segment selection | Jump between All and Groups, reverse quickly, then use the arrow keys. | [Segmented control](https://github.com/UplinkMessenger/glacier-flutter/blob/main/lib/src/components/segmented_control.dart) and [permission toggles](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/circles/perm_toggle.dart) |
-| Field focus | Click Search and type. The outline shows focus and the text stays in place. | [Field core](https://github.com/UplinkMessenger/glacier-flutter/blob/main/lib/src/components/field_core.dart) and [composer](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/composer_box.dart) |
-| Slider feedback | Open chat settings and drag the volume thumb. | [Shared slider](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/slider_track.dart) and [color picker](https://github.com/UplinkMessenger/glacier-flutter/blob/main/lib/src/components/color_picker.dart) |
+| Field focus | Click Search and type. The outline shows focus and the text stays in place. | [Field core](https://github.com/UplinkMessenger/glacier-flutter/blob/main/lib/src/components/field_core.dart) and [composer](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/chat/composer_box.dart) |
+| Slider feedback | Open chat settings and drag the volume thumb. | [Shared slider](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/common/slider_track.dart) and [color picker](https://github.com/UplinkMessenger/glacier-flutter/blob/main/lib/src/components/color_picker.dart) |
 | Settings switch | Toggle notifications or pinning. The thumb stretches briefly as it changes position. | [Switch](https://github.com/UplinkMessenger/glacier-flutter/blob/main/lib/src/components/switch.dart) |
 
 ## Conversation studies
@@ -22,6 +22,6 @@ In Uplink, go to **Settings → Appearance → Interface motion**. Subtle is the
 - **Inbox** covers filtering, switching chats, marking conversations read and changing profile status.
 - **Calls & settings** includes microphone mute and the settings switch.
 
-The lab approximates Flutter motion with browser animations. The app uses [UiMotion](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/interaction_motion.dart) and opts in through [InkOverrides](https://github.com/UplinkMessenger/Uplink/blob/main/lib/main.dart). The Glacier changes live in [glacier-flutter](https://github.com/UplinkMessenger/glacier-flutter), which Uplink pins at `packages/glacier`.
+The lab approximates Flutter motion with browser animations. The app uses [UiMotion](https://github.com/UplinkMessenger/Uplink/blob/main/lib/ui/look/interaction_motion.dart) and opts in through [InkOverrides](https://github.com/UplinkMessenger/Uplink/blob/main/lib/main.dart). The Glacier changes live in [glacier-flutter](https://github.com/UplinkMessenger/glacier-flutter), which Uplink pins at `packages/glacier`.
 
-Run the app's focused tests, in Uplink, with `flutter test test/liquid_controls_test.dart test/interaction_motion_test.dart`.
+Run the app's focused tests, in Uplink, with `flutter test test/ui/common/liquid_controls_test.dart test/ui/look/interaction_motion_test.dart`.
