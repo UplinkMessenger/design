@@ -10,8 +10,8 @@ these scripts tidy that, match each colour to its token and send it to the file,
 
 ## Steps
 
-1. **Dump the screens.** Every test that takes a picture for `test/shots` writes a dump instead (the comparator is
-   swapped in `test/flutter_test_config.dart` while `FIGMA_DUMP` is set; `test/shots` is left alone):
+1. **Dump the screens.** Every test that takes a picture for `build/shots` writes a dump instead (the comparator is
+   swapped in `test/flutter_test_config.dart` while `FIGMA_DUMP` is set; `build/shots` is left alone):
 
    ```bash
    FIGMA_DUMP=$PWD/build/figma FIGMA_SIZES=all flutter test --update-goldens $(grep -rl "space_call_harness\|shots/\|matchesGoldenFile" test | grep '_test\.dart$' | sort -u)

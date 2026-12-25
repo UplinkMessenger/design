@@ -3,7 +3,7 @@
 
     python3 tool/links.py
 
-A link into uplink/website is left alone: that is the app's own submodule, which not every checkout has.
+A link into uplink/website is left alone: that is a clone of the website's own repository, which not every checkout has.
 """
 import os
 import re

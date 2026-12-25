@@ -14,6 +14,8 @@ git clone --recurse-submodules https://github.com/UplinkMessenger/design.git
 UPLINK=~/code/Uplink python3 generators/app_icon.py
 ```
 
+Crystal Valley's pages and the motion lab also show pictures from the [website](https://github.com/UplinkMessenger/website), a repository of its own. `make -C uplink website` puts a copy where they look for it.
+
 Then commit the changed assets there. Run every command from this folder. Each script says at its top what it needs, usually Python with Pillow and NumPy, FFmpeg or libwebp.
 
 ## What is here
