@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cuts the effects' animated characters into the strips of frames the app plays (lib/effects.dart).
+Cuts the effects' animated characters into the strips of frames the app plays (lib/chat/effects.dart).
 
 Matt, 2026-11-13: "i'm going to include 6 frame animations for each asset in a sprite sheet it will be a lot of
 assets in a folder", then "Push an update and release after you've sliced all the animated pictures sprites and the

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cuts the effects' sprite sheets (docs/effects.md) into the sprites the app moves (lib/effects.dart).
+Cuts the effects' sprite sheets (docs/app/effects.md) into the sprites the app moves (lib/chat/effects.dart).
 
 Matt, 2026-11-13: "the ghost messages assets are on the desktop, please wire them all and slice them up".
 
