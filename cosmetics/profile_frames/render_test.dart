@@ -24,9 +24,9 @@ import 'package:ghost_messaging/kit/settings_css.dart';
 import 'package:ghost_messaging/appearance/looks.dart';
 import 'package:ghost_messaging/main.dart' show InkOverrides, ghostTypography;
 import 'package:ghost_messaging/ui/name_tags/name_tags.dart';
-import 'package:ghost_messaging/ui/profile_card.dart' show ProfileFace;
+import 'package:ghost_messaging/ui/people/profile_card.dart' show ProfileFace;
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
-import 'package:ghost_messaging/ui/text_scale.dart';
+import 'package:ghost_messaging/ui/common/text_scale.dart';
 import 'package:glacier/glacier.dart';
 
 const _out = 'build/profile_frames';
